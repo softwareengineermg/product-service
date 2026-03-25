@@ -3,6 +3,7 @@ package com.merckb2bordering.product.controller;
 import com.merckb2bordering.product.dto.ProductRequest;
 import com.merckb2bordering.product.dto.ProductResponse;
 import com.merckb2bordering.product.service.ProductService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,11 +12,17 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
+@RequiredArgsConstructor
 public class ProductController {
     private final ProductService productService;
 
-    public ProductController(ProductService productService) {
-        this.productService = productService;
+    @GetMapping("/simulate")
+    public ResponseEntity<String> simulateFailure(
+            @RequestParam(defaultValue = "false") boolean fail) {
+        if (fail) {
+            throw new RuntimeException("Simulated Failure for Testing");
+        }
+        return ResponseEntity.ok("Product Service is OK");
     }
 
     @PostMapping
