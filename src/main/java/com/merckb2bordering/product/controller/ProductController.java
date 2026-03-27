@@ -16,14 +16,14 @@ import java.util.List;
 public class ProductController {
     private final ProductService productService;
 
-    @GetMapping("/simulate")
+    /*@GetMapping("/simulate")
     public ResponseEntity<String> simulateFailure(
             @RequestParam(defaultValue = "false") boolean fail) {
         if (fail) {
             throw new RuntimeException("Simulated Failure for Testing");
         }
         return ResponseEntity.ok("Product Service is OK");
-    }
+    }*/
 
     @PostMapping
     public ResponseEntity<ProductResponse> createProduct(@RequestBody ProductRequest productRequest) {
